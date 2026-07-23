@@ -1,0 +1,10 @@
+{
+  "name": "RED HARVEST",
+  "short_name": "RedHarvest",
+  "description": "Dashboard panen, stok, tugas, dan insight operasional RED HARVEST.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#110707",
+  "theme_color": "#7f1d1d",
+  "icons": []
+}

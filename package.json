@@ -1,0 +1,20 @@
+{
+  "name": "redharvest",
+  "version": "1.0.0",
+  "description": "Aplikasi dashboard RED HARVEST untuk monitoring panen, stok, dan tugas operasional.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "debug": "NODE_ENV=development node server.js",
+    "check": "node --check server.js && node --check script.js",
+    "smoke": "node scripts/smoke-test.js"
+  },
+  "keywords": [
+    "redharvest",
+    "dashboard",
+    "panen",
+    "inventory"
+  ],
+  "author": "Red Harvest",
+  "license": "MIT"
+}
