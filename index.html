@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#7f1d1d" />
+    <meta
+      name="description"
+      content="RED HARVEST - aplikasi dashboard panen, stok, tugas, dan performa operasional."
+    />
+    <title>RED HARVEST | Dashboard Panen</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#mainContent">Lewati ke konten utama</a>
+
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Navigasi RED HARVEST">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">RH</div>
+          <div>
+            <p class="eyebrow">Command Center</p>
+            <h1>RED HARVEST</h1>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Menu utama">
+          <a href="#overview" class="nav-link active">Overview</a>
+          <a href="#harvest" class="nav-link">Data Panen</a>
+          <a href="#inventory" class="nav-link">Stok</a>
+          <a href="#tasks" class="nav-link">Tugas</a>
+          <a href="#insights" class="nav-link">Insight</a>
+        </nav>
+
+        <div class="operator-card">
+          <p>Mode Operasional</p>
+          <strong id="currentMode">Stabil</strong>
+          <span id="lastSaved">Belum ada perubahan</span>
+        </div>
+      </aside>
+
+      <main id="mainContent" class="content">
+        <header class="hero" id="overview">
+          <div>
+            <p class="eyebrow">Monitoring Realtime</p>
+            <h2>Dashboard Panen & Distribusi</h2>
+            <p>
+              Pantau hasil panen cabai merah, kualitas batch, stok gudang,
+              tugas tim, dan estimasi pendapatan dalam satu layar.
+            </p>
+          </div>
+          <div class="hero-actions">
+            <button class="button ghost" id="resetDataButton" type="button">Reset Demo</button>
+            <button class="button primary" id="exportButton" type="button">Export JSON</button>
+          </div>
+        </header>
+
+        <section class="metric-grid" aria-label="Ringkasan performa">
+          <article class="metric-card">
+            <span>Total Panen</span>
+            <strong id="totalHarvest">0 kg</strong>
+            <small id="harvestTrend">Memuat tren...</small>
+          </article>
+          <article class="metric-card">
+            <span>Pendapatan</span>
+            <strong id="totalRevenue">Rp0</strong>
+            <small>Berdasarkan batch selesai</small>
+          </article>
+          <article class="metric-card">
+            <span>Stok Aktif</span>
+            <strong id="activeStock">0 kg</strong>
+            <small>Siap dikirim dari gudang</small>
+          </article>
+          <article class="metric-card alert">
+            <span>Tugas Prioritas</span>
+            <strong id="priorityTasks">0</strong>
+            <small>Butuh tindak lanjut hari ini</small>
+          </article>
+        </section>
+
+        <section class="panel-grid">
+          <article class="panel chart-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Produksi Mingguan</p>
+                <h3>Grafik Tonase</h3>
+              </div>
+              <span class="badge" id="bestWeekBadge">Terbaik: -</span>
+            </div>
+            <canvas id="harvestChart" width="900" height="360" aria-label="Grafik panen mingguan" role="img"></canvas>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Kualitas</p>
+                <h3>Komposisi Grade</h3>
+              </div>
+            </div>
+            <div class="grade-list" id="gradeList"></div>
+          </article>
+        </section>
+
+        <section class="panel harvest-panel" id="harvest">
+          <div class="panel-heading wrap">
+            <div>
+              <p class="eyebrow">Input Operasional</p>
+              <h3>Data Panen</h3>
+            </div>
+            <div class="toolbar">
+              <label class="field compact">
+                <span>Cari</span>
+                <input id="searchInput" type="search" placeholder="Lokasi / komoditas" />
+              </label>
+              <label class="field compact">
+                <span>Status</span>
+                <select id="statusFilter">
+                  <option value="all">Semua</option>
+                  <option value="selesai">Selesai</option>
+                  <option value="proses">Proses</option>
+                  <option value="tertahan">Tertahan</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <form class="harvest-form" id="harvestForm">
+            <input type="hidden" id="editingId" />
+            <label class="field">
+              <span>Lokasi</span>
+              <input id="locationInput" required maxlength="40" placeholder="Contoh: Blok Merah A" />
+            </label>
+            <label class="field">
+              <span>Komoditas</span>
+              <input id="commodityInput" required maxlength="35" placeholder="Cabai Merah" />
+            </label>
+            <label class="field">
+              <span>Berat (kg)</span>
+              <input id="weightInput" required min="1" max="99999" type="number" placeholder="850" />
+            </label>
+            <label class="field">
+              <span>Grade</span>
+              <select id="gradeInput" required>
+                <option value="A">A - Premium</option>
+                <option value="B">B - Reguler</option>
+                <option value="C">C - Sortir</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>Harga / kg</span>
+              <input id="priceInput" required min="1000" max="999999" step="500" type="number" placeholder="32000" />
+            </label>
+            <label class="field">
+              <span>Status</span>
+              <select id="harvestStatusInput" required>
+                <option value="selesai">Selesai</option>
+                <option value="proses">Proses</option>
+                <option value="tertahan">Tertahan</option>
+              </select>
+            </label>
+            <button class="button primary" type="submit" id="submitHarvestButton">Tambah Batch</button>
+            <button class="button ghost hidden" type="button" id="cancelEditButton">Batal Edit</button>
+          </form>
+
+          <div class="table-wrap" role="region" aria-label="Tabel data panen" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th>Batch</th>
+                  <th>Lokasi</th>
+                  <th>Komoditas</th>
+                  <th>Berat</th>
+                  <th>Grade</th>
+                  <th>Status</th>
+                  <th>Nilai</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="harvestTableBody"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="panel-grid two-columns">
+          <article class="panel" id="inventory">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Gudang</p>
+                <h3>Stok & Distribusi</h3>
+              </div>
+            </div>
+            <div class="inventory-list" id="inventoryList"></div>
+          </article>
+
+          <article class="panel" id="tasks">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Eksekusi</p>
+                <h3>Tugas Hari Ini</h3>
+              </div>
+              <button class="button ghost small" type="button" id="addTaskButton">Tambah</button>
+            </div>
+            <div class="task-list" id="taskList"></div>
+          </article>
+        </section>
+
+        <section class="panel insights" id="insights">
+          <div class="panel-heading wrap">
+            <div>
+              <p class="eyebrow">Debug & Insight</p>
+              <h3>Rekomendasi Sistem</h3>
+            </div>
+            <span class="badge success" id="appStatus">App OK</span>
+          </div>
+          <div class="insight-grid" id="insightGrid"></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
